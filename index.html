@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>توقّع خطر الإصابة بأمراض القلب</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&#10084;</span>
+        <div class="brand-text">
+          <h1>توقّع خطر الإصابة بأمراض القلب</h1>
+          <p>أدخل بيانات المريض لاحتساب درجة الخطر، اعتمادًا حصريًا على ملف البيانات المُرفق.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <h2 id="form-title" class="panel-title">بيانات الإدخال</h2>
+
+        <form id="predict-form" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="age">العمر <span class="unit">(سنة)</span></label>
+              <input type="number" id="age" min="25" max="79" step="1" value="52" required />
+            </div>
+
+            <div class="field">
+              <label for="gender">الجنس</label>
+              <select id="gender" required>
+                <option value="Male">ذكر (Male)</option>
+                <option value="Female">أنثى (Female)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="cholesterol">الكوليسترول <span class="unit">(mg/dl)</span></label>
+              <input type="number" id="cholesterol" min="150" max="349" step="1" value="228" required />
+            </div>
+
+            <div class="field">
+              <label for="bloodpressure">ضغط الدم <span class="unit">(mm Hg)</span></label>
+              <input type="number" id="bloodpressure" min="90" max="179" step="1" value="119" required />
+            </div>
+
+            <div class="field">
+              <label for="heartrate">معدل ضربات القلب</label>
+              <input type="number" id="heartrate" min="60" max="99" step="1" value="66" required />
+            </div>
+
+            <div class="field">
+              <label for="smoking">التدخين</label>
+              <select id="smoking" required>
+                <option value="Never">غير مدخّن (Never)</option>
+                <option value="Former">مدخّن سابق (Former)</option>
+                <option value="Current">مدخّن حالي (Current)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="alcohol">تعاطي الكحول</label>
+              <select id="alcohol" required>
+                <option value="None">لا يوجد (None)</option>
+                <option value="Moderate">متوسط (Moderate)</option>
+                <option value="Heavy">كثيف (Heavy)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="exercisehours">ساعات التمرين</label>
+              <input type="number" id="exercisehours" min="0" max="9" step="1" value="1" required />
+            </div>
+
+            <div class="field">
+              <label for="familyhistory">تاريخ عائلي للإصابة</label>
+              <select id="familyhistory" required>
+                <option value="No">لا (No)</option>
+                <option value="Yes">نعم (Yes)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="diabetes">داء السكري</label>
+              <select id="diabetes" required>
+                <option value="No">لا (No)</option>
+                <option value="Yes">نعم (Yes)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="obesity">السمنة</label>
+              <select id="obesity" required>
+                <option value="No">لا (No)</option>
+                <option value="Yes">نعم (Yes)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="stresslevel">مستوى التوتر</label>
+              <input type="number" id="stresslevel" min="1" max="10" step="1" value="8" required />
+            </div>
+
+            <div class="field">
+              <label for="bloodsugar">سكر الدم</label>
+              <input type="number" id="bloodsugar" min="70" max="199" step="1" value="119" required />
+            </div>
+
+            <div class="field">
+              <label for="angina">ذبحة صدرية عند الجهد</label>
+              <select id="angina" required>
+                <option value="No">لا (No)</option>
+                <option value="Yes">نعم (Yes)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="chestpain">نوع ألم الصدر</label>
+              <select id="chestpain" required>
+                <option value="Typical Angina">ذبحة صدرية نمطية (Typical Angina)</option>
+                <option value="Atypical Angina">ذبحة صدرية غير نمطية (Atypical Angina)</option>
+                <option value="Non-anginal Pain">ألم غير قلبي المنشأ (Non-anginal Pain)</option>
+                <option value="Asymptomatic">بدون أعراض (Asymptomatic)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="sample-btn" class="btn btn-ghost">تعبئة بيانات عيّنة</button>
+            <button type="submit" id="predict-btn" class="btn btn-primary">
+              <span class="btn-label">توقّع الخطر</span>
+              <span class="spinner" id="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <p class="field-error" id="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <h2 id="result-title" class="panel-title">نتيجة التوقّع</h2>
+
+        <div class="result-body">
+          <!-- Idle -->
+          <div class="state state-idle" id="state-idle">
+            <div class="state-icon" aria-hidden="true">&#128202;</div>
+            <p>أرسل النموذج لعرض تقييم الخطر.</p>
+          </div>
+
+          <!-- Loading -->
+          <div class="state state-loading" id="state-loading" hidden>
+            <div class="spinner spinner-lg" aria-hidden="true"></div>
+            <p>جارٍ تحليل البيانات&hellip;</p>
+          </div>
+
+          <!-- Result -->
+          <div class="state state-result" id="state-result" hidden>
+            <div class="verdict" id="verdict-badge">
+              <span class="verdict-dot" aria-hidden="true"></span>
+              <span id="verdict-text">&mdash;</span>
+            </div>
+
+            <div class="probability" id="probability-block" hidden>
+              <div class="probability-head">
+                <span>احتمالية الخطر</span>
+                <span id="probability-value" class="probability-value">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="probability-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="model-note" id="model-note">يتم تدريب النموذج محليًا من ملف البيانات&hellip;</p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>هذه النتيجة لأغراض معلوماتية فقط ولا تُعدّ بديلًا عن الاستشارة الطبية المتخصصة.</p>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
